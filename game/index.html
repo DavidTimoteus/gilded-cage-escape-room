@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE GILDED CAGE — 24 Locked Rooms · 72 Locks · 144 Clues</title>
+<meta name="description" content="A clockwork hotel of 24 themed escape rooms. 72 chained locks, 144 clues, 12 kinds of puzzle.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="hud">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">⚿</div>
+    <div>
+      <h1>THE GILDED CAGE</h1>
+      <p>24 Locked Rooms · 72 Locks · 144 Clues</p>
+    </div>
+  </div>
+  <div class="hud-stats" role="status" aria-label="Timer, score and stars">
+    <div class="stat"><span class="stat-label">⏱ Time</span><b id="stat-timer">00:00</b></div>
+    <div class="stat"><span class="stat-label">✦ Score</span><b id="stat-score">0</b></div>
+    <div class="stat"><span class="stat-label">★ Stars</span><b id="stat-stars">0 / 72</b></div>
+    <div class="stat stat-mode"><span class="stat-label">Mode</span><b id="stat-mode">Campaign</b></div>
+  </div>
+  <nav class="hud-actions">
+    <button class="btn" id="btn-atlas" title="Room atlas (A)">🗺 Atlas</button>
+    <button class="btn" id="btn-daily" title="Today's room">📅 Daily</button>
+    <button class="btn" id="btn-endless" title="Endless remix — fresh solutions">♾ Remix</button>
+    <button class="btn" id="btn-journal" title="Clue journal (J)">📓 Journal</button>
+    <button class="btn btn-gold" id="btn-hint" title="Hint (H) — costs score">💡 Hint</button>
+  </nav>
+</header>
+
+<main id="stage">
+  <section id="scene-wrap" aria-label="Room scene">
+    <div id="scene"></div>
+    <div id="hotspots"></div>
+    <div id="scene-caption"></div>
+    <div id="toast" hidden></div>
+  </section>
+
+  <aside id="sidebar">
+    <div class="panel room-card">
+      <div class="room-card-top">
+        <span id="room-icon" aria-hidden="true">🔭</span>
+        <div>
+          <p id="room-kicker">Room 1 of 24</p>
+          <h2 id="room-name">The Observatory</h2>
+        </div>
+        <span id="room-stars" title="Best stars in this room">☆☆☆</span>
+      </div>
+      <p id="room-sub"></p>
+      <div class="room-meta">
+        <span id="room-diff"></span><span id="room-clues-meta"></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 class="panel-title">🔒 The Chained Locks</h3>
+      <div id="lock-chain"></div>
+      <p class="objective" id="objective"></p>
+    </div>
+
+    <div class="panel panel-grow">
+      <h3 class="panel-title">🔎 Clues in this room <span id="clue-count"></span></h3>
+      <div id="clue-dots"></div>
+      <p class="side-note">Click the glowing hotspots in the scene. Each lock's answer is hidden in one clue.</p>
+      <div id="hint-box" hidden></div>
+    </div>
+
+    <div class="room-nav">
+      <button class="btn" id="btn-prev">← Prev room</button>
+      <button class="btn" id="btn-next">Next room →</button>
+    </div>
+  </aside>
+</main>
+
+<footer id="inventory-bar">
+  <div class="inv-label">🎒<span>Inventory</span></div>
+  <div id="inventory"></div>
+  <p id="inv-tip">Select two items to combine them.</p>
+  <div class="overall">
+    <span id="overall-label">Hotel escaped: 0 / 24 rooms</span>
+    <div class="overall-track"><div id="overall-fill"></div></div>
+    <span id="medal-strip" title="Medals"></span>
+  </div>
+</footer>
+
+<div id="overlay" hidden>
+  <div id="overlay-card" role="dialog" aria-modal="true"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/puzzles.js"></script>
+<script src="js/selftest.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

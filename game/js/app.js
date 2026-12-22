@@ -461,7 +461,7 @@
       loadRoom(1); /* The Glasshouse — different theme from the cover */
       S.opened = [true, true, false];
       ['lock0', 'lock1', 'lock2', 'item', 'lore'].forEach(function (id) { S.found[id] = true; });
-      giveItem(room().items[2]); /* the combined tool, highlighted in inventory */
+      giveItem(room().items[0]); giveItem(room().items[1]); giveItem(room().items[2]); /* components + combined tool fill the inventory */
       S.seconds = 278; S.score = 2680; S.paused = true;
       render();
       toast('✦ Combined! You made the ' + room().items[2] + ' (+50). Lock III can now be attempted.', 60000);
@@ -472,7 +472,7 @@
       loadRoom(6); /* The Bank Vault */
       S.opened = [true, true, false];
       ['lock0', 'lock1', 'lock2', 'item', 'lore'].forEach(function (id) { S.found[id] = true; });
-      giveItem(room().items[2]);
+      giveItem(room().items[0]); giveItem(room().items[1]); giveItem(room().items[2]);
       S.seconds = 312; S.score = 4210; S.paused = true;
       render();
       toast('🔐 Two locks down. The Vault Master Key turns in Lock III…', 60000);
@@ -483,7 +483,7 @@
       loadRoom(2); /* Submarine Cabin — teal/amber contrast to the cover */
       S.opened = [true, true, true];
       S.gen.clues.forEach(function (c) { S.found[c.id] = true; });
-      giveItem(room().items[2]);
+      giveItem(room().items[0]); giveItem(room().items[1]); giveItem(room().items[2]);
       S.seconds = 167; S.score = 4850; S.paused = true;
       render();
       toast('⚓ All three locks open — the EXIT door swings wide. Escaped!', 60000);

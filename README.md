@@ -34,7 +34,7 @@ requests, no libraries, no build step.
   their stars and ten medals; a date-seeded Daily room and an Endless Remix
   (reshuffled lock kinds and answers) keep the hotel re-locking itself.
   Progress is saved in localStorage.
-- Keys: `A` atlas · `J` journal · `H` hint · `←/→` prev/next room · `Esc` close.
+- Keys: `F` room focus view · `A` atlas · `J` journal · `H` hint · `←/→` prev/next room · `Esc` close.
 
 ## Solver-proven, every room
 

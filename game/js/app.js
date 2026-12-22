@@ -416,6 +416,9 @@
   $('btn-atlas').onclick = openAtlas;
   $('btn-journal').onclick = openJournal;
   $('btn-hint').onclick = useHint;
+  function toggleFocus() { document.body.classList.toggle('focus'); }
+  $('btn-focus').onclick = toggleFocus;
+  $('btn-focus-exit').onclick = toggleFocus;
   $('btn-daily').onclick = startDaily;
   $('btn-endless').onclick = startRemix;
   $('btn-prev').onclick = function () { loadRoom(S.roomIdx - 1); };
@@ -428,6 +431,7 @@
     if (k === 'a') openAtlas();
     else if (k === 'j') openJournal();
     else if (k === 'h') useHint();
+    else if (k === 'f') toggleFocus();
     else if (ev.key === 'ArrowRight') loadRoom(S.roomIdx + 1);
     else if (ev.key === 'ArrowLeft') loadRoom(S.roomIdx - 1);
   });
@@ -448,8 +452,10 @@
   }
   function stageShot(n) {
     if (n === 1) { /* main room mid-progress, inventory + 1 lock open */
+      document.body.classList.add('focus');
       stageMidProgress(0, 247, 1250, ['lock0', 'item', 'lore', 'observation']);
     } else if (n === 2) { /* clue chain pays off: Locks I+II open, items combined into the Lock III tool */
+      document.body.classList.add('focus');
       save.completed = { 0: 3 };
       save.stats.locks = 5; save.stats.clues = 11;
       loadRoom(1); /* The Glasshouse — different theme from the cover */
@@ -459,13 +465,17 @@
       S.seconds = 278; S.score = 2680; S.paused = true;
       render();
       toast('✦ Combined! You made the ' + room().items[2] + ' (+50). Lock III can now be attempted.', 60000);
-    } else if (n === 3) { /* lock puzzle closeup — keypad, journal clue readable inside */
-      loadRoom(0);
-      S.found.lock0 = true; S.found.item = true; S.found.lore = true;
-      giveItem(room().items[0]);
-      S.seconds = 96; S.score = 425; S.paused = true;
+    } else if (n === 3) { /* third theme proves the 24-room scale: Bank Vault, two locks open */
+      document.body.classList.add('focus');
+      save.completed = { 0: 3, 1: 3, 2: 3, 3: 3, 4: 3, 5: 3 };
+      save.stats.locks = 20; save.stats.clues = 38;
+      loadRoom(6); /* The Bank Vault */
+      S.opened = [true, true, false];
+      ['lock0', 'lock1', 'lock2', 'item', 'lore'].forEach(function (id) { S.found[id] = true; });
+      giveItem(room().items[2]);
+      S.seconds = 312; S.score = 4210; S.paused = true;
       render();
-      openPuzzle(0); /* clueText is passed because lock0 clue is found */
+      toast('🔐 Two locks down. The Vault Master Key turns in Lock III…', 60000);
     } else if (n === 4) { /* escape payoff — win overlay over the final room, all locks open */
       save.completed = { 0: 3, 1: 3, 2: 3, 3: 2, 4: 3, 5: 2 };
       save.stats.locks = 24; save.stats.clues = 41;

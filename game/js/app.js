@@ -115,7 +115,7 @@
       var b = document.createElement('button');
       b.className = 'hotspot' + (S.found[clue.id] ? ' found' : '');
       b.style.left = clue.spot.x + '%'; b.style.top = clue.spot.y + '%';
-      b.textContent = S.found[clue.id] ? '✓' : '?';
+      b.textContent = S.found[clue.id] ? '❦' : '✦';
       b.title = clue.spot.label + (S.found[clue.id] ? ' (clue found)' : ' — search here');
       b.setAttribute('aria-label', 'Search ' + clue.spot.label);
       b.onclick = function () { openClue(clue); };
@@ -476,16 +476,17 @@
       S.seconds = 312; S.score = 4210; S.paused = true;
       render();
       toast('🔐 Two locks down. The Vault Master Key turns in Lock III…', 60000);
-    } else if (n === 4) { /* escape payoff — win overlay over the final room, all locks open */
+    } else if (n === 4) { /* payoff inside a contrasting room: all 3 locks open, EXIT door ajar */
+      document.body.classList.add('focus');
       save.completed = { 0: 3, 1: 3, 2: 3, 3: 2, 4: 3, 5: 2 };
       save.stats.locks = 24; save.stats.clues = 41;
-      loadRoom(23); /* The Gilded Suite */
+      loadRoom(2); /* Submarine Cabin — teal/amber contrast to the cover */
       S.opened = [true, true, true];
       S.gen.clues.forEach(function (c) { S.found[c.id] = true; });
       giveItem(room().items[2]);
       S.seconds = 167; S.score = 4850; S.paused = true;
       render();
-      finishRoom(); /* deterministic: 3 stars, no hints, speed + no-hint medals */
+      toast('⚓ All three locks open — the EXIT door swings wide. Escaped!', 60000);
     }
   }
 

@@ -60,14 +60,15 @@ button { font-family: inherit; cursor: pointer; }
 #scene, #scene svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 #hotspots { position: absolute; inset: 0; }
 .hotspot {
-  position: absolute; transform: translate(-50%, -50%); width: 38px; height: 38px;
-  border-radius: 50%; border: 2px solid #ffe9a8; color: #2a1c05; font-weight: 800; font-size: 15px;
-  background: radial-gradient(circle at 35% 30%, #fff6d8, var(--gold));
-  box-shadow: 0 0 0 0 #e8b34baa, 0 4px 14px #000a; animation: pulse 2.1s infinite;
-  display: grid; place-items: center; z-index: 3;
+  position: absolute; transform: translate(-50%, -50%); width: 30px; height: 30px;
+  border-radius: 50%; border: 1.5px solid #ffe9a8aa; color: #fff3c4; font-weight: 800; font-size: 14px;
+  background: radial-gradient(circle at 40% 35%, #fff6d8cc, #e8b34b88 55%, #e8b34b22);
+  box-shadow: 0 0 0 0 #e8b34baa, 0 2px 10px #0008; animation: pulse 2.1s infinite;
+  display: grid; place-items: center; z-index: 3; text-shadow: 0 1px 3px #000;
 }
 .hotspot:hover { transform: translate(-50%, -50%) scale(1.16); }
-.hotspot.found { background: radial-gradient(circle at 35% 30%, #d8ffd8, #2e9e6b); border-color: #b8ffd0; color: #0c2a18; animation: none; opacity: .92; }
+/* found clue: a pressed wax seal, diegetic, not a green UI tick */
+.hotspot.found { background: radial-gradient(circle at 35% 30%, #e0655a, #8f1f16); border-color: #ffb3a8; color: #ffe9d8; animation: none; opacity: .95; }
 @keyframes pulse {
   0% { box-shadow: 0 0 0 0 #e8b34b99, 0 4px 14px #000a; }
   70% { box-shadow: 0 0 0 17px #e8b34b00, 0 4px 14px #000a; }
@@ -151,7 +152,7 @@ button { font-family: inherit; cursor: pointer; }
 .inv-label span { font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--muted); }
 #inventory { display: flex; gap: 9px; align-items: center; }
 .inv-slot {
-  min-width: 118px; max-width: 168px; height: 56px; border-radius: 12px; padding: 6px 11px;
+  min-width: 118px; max-width: 196px; height: 56px; border-radius: 12px; padding: 6px 11px;
   background: linear-gradient(165deg, #33264e, #221838); border: 1.5px solid var(--line); color: var(--ink);
   display: flex; align-items: center; gap: 9px; text-align: left; transition: border-color .13s, transform .13s;
 }
@@ -367,5 +368,6 @@ body.focus #stage { grid-template-columns: minmax(0, 1fr); padding: 0; gap: 0; }
 body.focus #scene-wrap { border: 0; border-radius: 0; }
 body.focus #inventory-bar { padding: 4px 14px; }
 body.focus #scene-caption { font-size: 15px; }
+body.focus #scene-caption small, body.focus #inv-tip, body.focus .overall { display: none; }
 #btn-focus-exit { position: absolute; top: 12px; right: 12px; z-index: 6; display: none; }
 body.focus #btn-focus-exit { display: block; }

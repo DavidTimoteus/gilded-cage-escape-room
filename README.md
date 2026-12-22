@@ -60,5 +60,5 @@ Campaign, daily and remix seeds all pass, and wrong answers are rejected.
 - `game/js/selftest.js` — the solver proof above.
 - `main.ts` — hands the entry in (copies `game/` + `screenshots/`, writes
   `dossier.json` via the vendored make.fun library in `vendor/`).
-- `screenshots/` — real 1280×800 renders: Observatory mid-escape, the Room
-  Atlas, a keypad lock with its journal clue, the Submarine Cabin.
+- `screenshots/` — real 1280×800 renders: Observatory mid-escape, Glasshouse combine,
+  Bank Vault two locks down, Submarine Cabin escaped through the open EXIT door.

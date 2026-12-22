@@ -359,8 +359,8 @@
     s += '<path d="M560 600 L700 470 H880 L960 600 Z" fill="' + p[5] + '" opacity="0.07"/>';
     /* contact shadows grounding the main props */
     [[185, 550, 155], [478, 558, 195], [655, 550, 118]].forEach(function (sh) {
-      s += '<ellipse cx="' + sh[0] + '" cy="' + sh[1] + '" rx="' + sh[2] + '" ry="17" fill="#000" opacity="0.38"/>';
-      s += '<ellipse cx="' + sh[0] + '" cy="' + (sh[1] - 4) + '" rx="' + (sh[2] * 0.62) + '" ry="10" fill="#000" opacity="0.34"/>';
+      s += '<ellipse cx="' + sh[0] + '" cy="' + sh[1] + '" rx="' + sh[2] + '" ry="17" fill="#000" opacity="0.52"/>';
+      s += '<ellipse cx="' + sh[0] + '" cy="' + (sh[1] - 4) + '" rx="' + (sh[2] * 0.62) + '" ry="10" fill="#000" opacity="0.46"/>';
     });
     /* theme props */
     s += props(room.theme, p);
@@ -379,6 +379,8 @@
     var GLYPH = ['★', '☾', '◆', '▲', '●', '■', '✦', '✚'];
     var trio = [GLYPH[h % 8], GLYPH[(h >> 3) % 8], GLYPH[(h >> 6) % 8]];
     var worn = String((h % 9) + 1), notch = h % 360;
+    /* room-specific engraved code: every room's plate reads differently */
+    var code = String(10 + (h % 89));
     var nOpen = opened ? opened.filter(Boolean).length : 0;
 
     /* hidden clue, readable in-frame: engraved brass plate + pinned note,
@@ -389,12 +391,13 @@
     [[548, 190], [676, 190], [548, 252], [676, 252]].forEach(function (sc) {
       s += '<circle cx="' + sc[0] + '" cy="' + sc[1] + '" r="4.4" fill="#5a4310"/><path d="M' + (sc[0] - 3) + ' ' + sc[1] + ' h6" stroke="#f2d98c" stroke-width="1.6"/>';
     });
-    s += '<text x="612" y="222" font-size="37" font-weight="bold" letter-spacing="5" text-anchor="middle" fill="#3a2a08" font-family="Georgia,serif">72</text>';
+    s += '<text x="612" y="222" font-size="37" font-weight="bold" letter-spacing="5" text-anchor="middle" fill="#3a2a08" font-family="Georgia,serif">' + code + '</text>';
     s += '<text x="612" y="250" font-size="21" letter-spacing="9" text-anchor="middle" fill="#3a2a08" font-family="Georgia,serif">' + trio.join('') + '</text>';
     s += '<path d="M560 232 l26 -7 M640 206 l24 6" stroke="#fff8dc" stroke-opacity="0.65" stroke-width="2.2" stroke-linecap="round"/></g>';
     s += '<g transform="rotate(-7 612 302)"><rect x="566" y="272" width="104" height="76" rx="3" fill="#000" opacity="0.4"/>' +
       '<rect x="560" y="266" width="104" height="76" rx="3" fill="#f3e5c3"/>' +
-      '<path d="M574 288 h76 M574 302 h58 M574 316 h68" stroke="#8a7a5a" stroke-width="3.4" stroke-linecap="round"/>' +
+      '<text x="574" y="292" font-size="19" font-weight="bold" letter-spacing="3" fill="#5a4632" font-family="Georgia,serif">' + code + ' ' + trio[1] + '</text>' +
+      '<text x="574" y="316" font-size="16" letter-spacing="2" fill="#8a6a3a" font-family="Georgia,serif">' + trio.join(' ') + ' →</text>' +
       '<circle cx="640" cy="322" r="13" fill="none" stroke="#c0392b" stroke-width="3.2"/>' +
       '<text x="640" y="329" font-size="17" font-weight="bold" text-anchor="middle" fill="#c0392b" font-family="Georgia,serif">' + trio[0] + '</text></g>';
     s += '<circle cx="612" cy="270" r="6" fill="#c0392b"/><circle cx="610" cy="268" r="2" fill="#ffb3a8"/>';
@@ -403,9 +406,26 @@
 
     /* EXIT door as the lock panel, inside the slice-crop safe area:
        3 locks + readable numeric keypad + glyph dial, all in one frame */
-    s += '<ellipse cx="798" cy="492" rx="118" ry="14" fill="#000" opacity="0.5"/>';
+    s += '<ellipse cx="798" cy="492" rx="118" ry="14" fill="#000" opacity="0.55"/>';
+    /* door set into the wall: stone architrave, hinges, threshold step */
+    s += '<path d="M688 496 V150 Q688 84 796 84 Q904 84 904 150 V496" fill="none" stroke="#000" stroke-opacity="0.5" stroke-width="26"/>';
+    s += '<path d="M688 496 V150 Q688 84 796 84 Q904 84 904 150 V496" fill="none" stroke="' + p[2] + '" stroke-opacity="0.35" stroke-width="4"/>';
+    s += '<rect x="678" y="490" width="236" height="14" rx="4" fill="#17110c"/><rect x="678" y="490" width="236" height="4" fill="' + p[2] + '" opacity="0.5"/>';
     s += '<g><rect x="712" y="112" width="192" height="384" rx="56" fill="#000" opacity="0.45"/>';
     s += '<rect x="700" y="100" width="192" height="384" rx="56" fill="#241a12" stroke="' + p[2] + '" stroke-width="6"/>';
+    /* wood planks + hinges + handle: a door, not a dashboard card */
+    [748, 796, 844].forEach(function (px) {
+      s += '<path d="M' + px + ' 108 V478" stroke="#000" stroke-opacity="0.35" stroke-width="3"/>';
+    });
+    [170, 300, 430].forEach(function (hy) {
+      s += '<rect x="694" y="' + hy + '" width="26" height="16" rx="3" fill="' + p[2] + '"/><circle cx="707" cy="' + (hy + 8) + '" r="4" fill="#241a08"/>';
+    });
+    s += '<circle cx="872" cy="300" r="13" fill="none" stroke="' + p[2] + '" stroke-width="5"/><circle cx="872" cy="282" r="6" fill="' + p[2] + '"/>';
+    if (nOpen === 3) {
+      /* all locks open: warm light spills from the cracked-open door */
+      s += '<path d="M700 130 L646 170 V470 L700 484 Z" fill="' + p[5] + '" opacity="0.55"/>';
+      s += '<path d="M700 130 L700 484" stroke="#fff3c4" stroke-width="7" opacity="0.9"/>';
+    }
     s += '<rect x="714" y="114" width="164" height="356" rx="46" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="3"/>';
     s += '<circle cx="796" cy="132" r="7" fill="' + (nOpen === 3 ? '#3ecf8e' : '#ff5a4e') + '"/><circle cx="796" cy="132" r="14" fill="' + (nOpen === 3 ? '#3ecf8e' : '#ff5a4e') + '" opacity="0.25"/>';
     s += '<text x="796" y="166" font-size="20" font-weight="bold" letter-spacing="7" text-anchor="middle" fill="' + p[2] + '" font-family="Georgia,serif">EXIT</text>';

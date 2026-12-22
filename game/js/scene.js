@@ -324,8 +324,13 @@
       '<linearGradient id="wall-' + uid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + p[0] + '"/><stop offset="1" stop-color="' + p[1] + '"/></linearGradient>' +
       '<linearGradient id="floor-' + uid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + p[4] + '"/><stop offset="1" stop-color="#0a0810"/></linearGradient>' +
       '<radialGradient id="glow-' + uid + '" cx="0.5" cy="0.38" r="0.75"><stop offset="0" stop-color="' + p[5] + '" stop-opacity="0.20"/><stop offset="0.65" stop-color="' + p[5] + '" stop-opacity="0.04"/><stop offset="1" stop-color="#000" stop-opacity="0.42"/></radialGradient>' +
+      '<radialGradient id="vig-' + uid + '" cx="0.5" cy="0.42" r="0.78"><stop offset="0.52" stop-color="#000" stop-opacity="0"/><stop offset="0.82" stop-color="#000" stop-opacity="0.34"/><stop offset="1" stop-color="#000" stop-opacity="0.66"/></radialGradient>' +
+      '<linearGradient id="cone-' + uid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + p[5] + '" stop-opacity="0.20"/><stop offset="1" stop-color="' + p[5] + '" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="brass-' + uid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d98c"/><stop offset="0.55" stop-color="' + p[2] + '"/><stop offset="1" stop-color="#8a6a24"/></linearGradient>' +
+      '<pattern id="damask-' + uid + '" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M28 6 L50 28 L28 50 L6 28 Z" fill="none" stroke="#ffffff" stroke-opacity="0.055" stroke-width="2"/><circle cx="28" cy="28" r="3" fill="#ffffff" fill-opacity="0.05"/><circle cx="0" cy="0" r="2.4" fill="#000000" fill-opacity="0.18"/><circle cx="56" cy="56" r="2.4" fill="#000000" fill-opacity="0.18"/></pattern>' +
       '</defs>';
     s += '<rect width="960" height="600" fill="url(#wall-' + uid + ')"/>';
+    s += '<rect x="0" y="30" width="960" height="426" fill="url(#damask-' + uid + ')"/>';
     /* cornice + grand arched vista window behind the props */
     s += '<rect x="0" y="0" width="960" height="30" fill="#000" opacity="0.32"/>';
     s += '<rect x="0" y="30" width="960" height="5" fill="' + p[2] + '" opacity="0.55"/>';
@@ -347,29 +352,103 @@
     for (var f = 0; f < 9; f++) s += '<path d="M' + (f * 120 - 60) + ' 600 L' + (380 + f * 26) + ' 456" stroke="#000" stroke-opacity="0.3" stroke-width="3"/>';
     s += '<path d="M210 600 L330 486 H640 L770 600 Z" fill="' + p[2] + '" opacity="0.20"/>';
     s += '<path d="M252 600 L356 502 H618 L724 600 Z" fill="none" stroke="' + p[2] + '" stroke-opacity="0.55" stroke-width="4"/>';
+    /* floor plank seams + sheen pooling toward the door */
+    [484, 514, 548, 584].forEach(function (fy) {
+      s += '<path d="M0 ' + fy + ' H960" stroke="#000" stroke-opacity="0.28" stroke-width="3"/>';
+    });
+    s += '<path d="M560 600 L700 470 H880 L960 600 Z" fill="' + p[5] + '" opacity="0.07"/>';
+    /* contact shadows grounding the main props */
+    [[185, 550, 155], [478, 558, 195], [655, 550, 118]].forEach(function (sh) {
+      s += '<ellipse cx="' + sh[0] + '" cy="' + sh[1] + '" rx="' + sh[2] + '" ry="17" fill="#000" opacity="0.38"/>';
+      s += '<ellipse cx="' + sh[0] + '" cy="' + (sh[1] - 4) + '" rx="' + (sh[2] * 0.62) + '" ry="10" fill="#000" opacity="0.34"/>';
+    });
     /* theme props */
     s += props(room.theme, p);
+    /* dramatic sconce light cones over the props */
+    [112, 618].forEach(function (x) {
+      s += '<path d="M' + (x - 14) + ' 166 L' + (x + 14) + ' 166 L' + (x + 104) + ' 478 L' + (x - 104) + ' 478 Z" fill="url(#cone-' + uid + ')"/>';
+    });
     /* foreground furniture silhouettes for depth */
+    s += '<ellipse cx="180" cy="582" rx="112" ry="12" fill="#000" opacity="0.45"/>';
     s += '<g opacity="0.92"><rect x="96" y="508" width="168" height="13" rx="5" fill="#2c1e12"/>' +
       '<path d="M116 521 L104 578 M244 521 L256 578" stroke="#2c1e12" stroke-width="11" stroke-linecap="round"/></g>';
-    /* chained door, right side — kept inside the slice-crop safe area */
-    s += '<g><rect x="738" y="118" width="132" height="362" rx="60" fill="#241a12" stroke="' + p[2] + '" stroke-width="6"/>';
-    s += '<rect x="754" y="136" width="100" height="326" rx="46" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="3"/>';
-    s += '<text x="804" y="168" font-size="15" letter-spacing="3" text-anchor="middle" fill="' + p[2] + '" font-family="Georgia,serif">EXIT</text>';
-    for (var lk = 0; lk < 3; lk++) {
-      var ly = 224 + lk * 96, open = opened && opened[lk];
-      s += '<circle cx="804" cy="' + ly + '" r="27" fill="' + (open ? '#2e7d4f' : '#17110c') + '" stroke="' + p[2] + '" stroke-width="4"/>';
-      s += open
-        ? '<path d="M792 ' + ly + ' l9 9 l17 -19" stroke="#b8ffd0" stroke-width="6" fill="none" stroke-linecap="round"/>'
-        : '<rect x="792" y="' + (ly - 2) + '" width="24" height="19" rx="4" fill="' + p[2] + '"/><path d="M796 ' + (ly - 2) + ' v-7 a8 8 0 0 1 16 0 v7" stroke="' + p[2] + '" stroke-width="5" fill="none"/><circle cx="804" cy="' + (ly + 7) + '" r="3.6" fill="#17110c"/>';
-      if (lk < 2) s += '<path d="M804 ' + (ly + 27) + ' v42" stroke="' + p[2] + '" stroke-width="5" stroke-dasharray="7 6" opacity="0.85"/>';
-    }
-    s += '</g>';
-    /* sconce lamps */
-    [112, 692].forEach(function (x) {
-      s += '<circle cx="' + x + '" cy="150" r="42" fill="' + p[5] + '" opacity="0.18"/><path d="M' + (x - 20) + ' 168 L' + (x - 11) + ' 128 H' + (x + 11) + ' L' + (x + 20) + ' 168 Z" fill="' + p[5] + '"/><rect x="' + (x - 3) + '" y="168" width="6" height="34" fill="#3a2c1a"/>';
+
+    /* deterministic per-theme clue dressing: glyph trio + worn key + dial notch */
+    var h = 0;
+    for (var hi = 0; hi < uid.length; hi++) h = (h * 31 + uid.charCodeAt(hi)) % 9973;
+    var GLYPH = ['★', '☾', '◆', '▲', '●', '■', '✦', '✚'];
+    var trio = [GLYPH[h % 8], GLYPH[(h >> 3) % 8], GLYPH[(h >> 6) % 8]];
+    var worn = String((h % 9) + 1), notch = h % 360;
+    var nOpen = opened ? opened.filter(Boolean).length : 0;
+
+    /* hidden clue, readable in-frame: engraved brass plate + pinned note,
+       red string tying note -> plate -> keypad (the chain, told visually) */
+    s += '<rect x="544" y="186" width="152" height="86" rx="9" fill="#000" opacity="0.45"/>';
+    s += '<g><rect x="536" y="178" width="152" height="86" rx="9" fill="url(#brass-' + uid + ')" stroke="#5a4310" stroke-width="3"/>';
+    s += '<rect x="545" y="187" width="134" height="68" rx="6" fill="none" stroke="#5a4310" stroke-opacity="0.55" stroke-width="2"/>';
+    [[548, 190], [676, 190], [548, 252], [676, 252]].forEach(function (sc) {
+      s += '<circle cx="' + sc[0] + '" cy="' + sc[1] + '" r="4.4" fill="#5a4310"/><path d="M' + (sc[0] - 3) + ' ' + sc[1] + ' h6" stroke="#f2d98c" stroke-width="1.6"/>';
     });
+    s += '<text x="612" y="222" font-size="37" font-weight="bold" letter-spacing="5" text-anchor="middle" fill="#3a2a08" font-family="Georgia,serif">72</text>';
+    s += '<text x="612" y="250" font-size="21" letter-spacing="9" text-anchor="middle" fill="#3a2a08" font-family="Georgia,serif">' + trio.join('') + '</text>';
+    s += '<path d="M560 232 l26 -7 M640 206 l24 6" stroke="#fff8dc" stroke-opacity="0.65" stroke-width="2.2" stroke-linecap="round"/></g>';
+    s += '<g transform="rotate(-7 612 302)"><rect x="566" y="272" width="104" height="76" rx="3" fill="#000" opacity="0.4"/>' +
+      '<rect x="560" y="266" width="104" height="76" rx="3" fill="#f3e5c3"/>' +
+      '<path d="M574 288 h76 M574 302 h58 M574 316 h68" stroke="#8a7a5a" stroke-width="3.4" stroke-linecap="round"/>' +
+      '<circle cx="640" cy="322" r="13" fill="none" stroke="#c0392b" stroke-width="3.2"/>' +
+      '<text x="640" y="329" font-size="17" font-weight="bold" text-anchor="middle" fill="#c0392b" font-family="Georgia,serif">' + trio[0] + '</text></g>';
+    s += '<circle cx="612" cy="270" r="6" fill="#c0392b"/><circle cx="610" cy="268" r="2" fill="#ffb3a8"/>';
+    s += '<path d="M612 270 L676 190 L740 232" fill="none" stroke="#c0392b" stroke-width="2.6" opacity="0.9"/>';
+    s += '<circle cx="676" cy="190" r="4.6" fill="#c0392b"/><circle cx="740" cy="232" r="4.6" fill="#c0392b"/>';
+
+    /* EXIT door as the lock panel, inside the slice-crop safe area:
+       3 locks + readable numeric keypad + glyph dial, all in one frame */
+    s += '<ellipse cx="798" cy="492" rx="118" ry="14" fill="#000" opacity="0.5"/>';
+    s += '<g><rect x="712" y="112" width="192" height="384" rx="56" fill="#000" opacity="0.45"/>';
+    s += '<rect x="700" y="100" width="192" height="384" rx="56" fill="#241a12" stroke="' + p[2] + '" stroke-width="6"/>';
+    s += '<rect x="714" y="114" width="164" height="356" rx="46" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="3"/>';
+    s += '<circle cx="796" cy="132" r="7" fill="' + (nOpen === 3 ? '#3ecf8e' : '#ff5a4e') + '"/><circle cx="796" cy="132" r="14" fill="' + (nOpen === 3 ? '#3ecf8e' : '#ff5a4e') + '" opacity="0.25"/>';
+    s += '<text x="796" y="166" font-size="20" font-weight="bold" letter-spacing="7" text-anchor="middle" fill="' + p[2] + '" font-family="Georgia,serif">EXIT</text>';
+    for (var lk = 0; lk < 3; lk++) {
+      var lx = 748 + lk * 48, open = opened && opened[lk];
+      s += '<circle cx="' + lx + '" cy="196" r="20" fill="' + (open ? '#2e7d4f' : '#17110c') + '" stroke="' + p[2] + '" stroke-width="3.6"/>';
+      s += open
+        ? '<path d="M' + (lx - 9) + ' 196 l7 7 l13 -15" stroke="#b8ffd0" stroke-width="5" fill="none" stroke-linecap="round"/>'
+        : '<rect x="' + (lx - 9) + '" y="195" width="18" height="14" rx="3" fill="' + p[2] + '"/><path d="M' + (lx - 6) + ' 195 v-5 a6 6 0 0 1 12 0 v5" stroke="' + p[2] + '" stroke-width="4" fill="none"/><circle cx="' + lx + '" cy="202" r="2.8" fill="#17110c"/>';
+      if (lk < 2) s += '<path d="M' + (lx + 20) + ' 196 h8" stroke="' + p[2] + '" stroke-width="4" stroke-dasharray="4 3" opacity="0.85"/>';
+    }
+    /* numeric keypad: screen dots track opened locks, one key worn bright */
+    s += '<rect x="726" y="228" width="140" height="140" rx="12" fill="#14100c" stroke="' + p[2] + '" stroke-opacity="0.75" stroke-width="3"/>';
+    s += '<rect x="738" y="237" width="116" height="24" rx="5" fill="#0d2018" stroke="#2e7d4f" stroke-opacity="0.6" stroke-width="1.6"/>';
+    for (var dt = 0; dt < 4; dt++) {
+      s += '<circle cx="' + (766 + dt * 20) + '" cy="249" r="5" fill="' + (dt < nOpen ? '#3ecf8e' : '#2e5a44') + '"/>';
+    }
+    var KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'];
+    for (var ki = 0; ki < 12; ki++) {
+      var kx = 738 + (ki % 3) * 42, ky = 268 + Math.floor(ki / 3) * 25, hot = KEYS[ki] === worn;
+      s += '<rect x="' + kx + '" y="' + ky + '" width="36" height="21" rx="5" fill="' + (hot ? p[2] : '#2c241a') + '" stroke="#000" stroke-opacity="0.5"/>';
+      s += '<text x="' + (kx + 18) + '" y="' + (ky + 16) + '" font-size="15" font-weight="bold" text-anchor="middle" fill="' + (hot ? '#241a08' : '#f3e5c3') + '" font-family="Georgia,serif">' + KEYS[ki] + '</text>';
+    }
+    /* glyph dial under the keypad, notch set per theme */
+    s += '<circle cx="796" cy="424" r="46" fill="#17110c" stroke="' + p[2] + '" stroke-opacity="0.55" stroke-width="2.4"/>';
+    for (var gi = 0; gi < 8; gi++) {
+      var ga = gi * Math.PI / 4 - Math.PI / 2;
+      s += '<text x="' + (796 + Math.cos(ga) * 37).toFixed(1) + '" y="' + (428 + Math.sin(ga) * 37).toFixed(1) + '" font-size="12" text-anchor="middle" fill="' + (GLYPH[gi] === trio[0] ? p[5] : p[2]) + '" font-family="Georgia,serif">' + GLYPH[gi] + '</text>';
+    }
+    s += '<circle cx="796" cy="424" r="27" fill="#2c241a" stroke="' + p[2] + '" stroke-width="3.4"/>';
+    s += '<g transform="rotate(' + notch + ' 796 424)"><path d="M796 402 l6 13 h-12 z" fill="' + p[5] + '"/><rect x="793" y="414" width="6" height="20" rx="3" fill="' + p[2] + '"/></g>';
+    s += '<circle cx="796" cy="424" r="7" fill="' + p[2] + '"/>';
+    s += '<path d="M796 377 l-6 -8 h12 z" fill="#ff5a4e"/>';
+    s += '</g>';
+    /* sconce lamps (right one lights the clue plate) */
+    [112, 618].forEach(function (x) {
+      s += '<circle cx="' + x + '" cy="150" r="46" fill="' + p[5] + '" opacity="0.20"/><path d="M' + (x - 20) + ' 168 L' + (x - 11) + ' 128 H' + (x + 11) + ' L' + (x + 20) + ' 168 Z" fill="' + p[5] + '"/><rect x="' + (x - 3) + '" y="168" width="6" height="10" fill="#3a2c1a"/>';
+    });
+    /* foreground corner silhouettes + unease vignette */
+    s += '<path d="M0 600 V470 Q60 540 150 600 Z" fill="#000" opacity="0.42"/>';
+    s += '<path d="M960 600 V440 Q900 530 820 600 Z" fill="#000" opacity="0.42"/>';
     s += '<rect width="960" height="600" fill="url(#glow-' + uid + ')"/>';
+    s += '<rect width="960" height="600" fill="url(#vig-' + uid + ')"/>';
     s += '</svg>';
     return s;
   }

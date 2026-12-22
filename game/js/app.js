@@ -449,20 +449,33 @@
   function stageShot(n) {
     if (n === 1) { /* main room mid-progress, inventory + 1 lock open */
       stageMidProgress(0, 247, 1250, ['lock0', 'item', 'lore', 'observation']);
-    } else if (n === 2) { /* atlas of 24 */
-      save.completed = { 0: 3, 1: 3, 2: 2, 3: 3, 4: 2 };
-      save.stats.locks = 15; save.stats.clues = 31; save.stats.flags = { nohint: true };
-      stageMidProgress(5, 184, 3420, ['lock0', 'item']);
-      openAtlas();
-    } else if (n === 3) { /* lock puzzle closeup — keypad */
-      loadRoom(0);
-      S.found.lock0 = true; S.found.item = true;
-      giveItem(room().items[0]);
-      S.seconds = 96; S.score = 350; S.paused = true;
+    } else if (n === 2) { /* clue chain pays off: Locks I+II open, items combined into the Lock III tool */
+      save.completed = { 0: 3 };
+      save.stats.locks = 5; save.stats.clues = 11;
+      loadRoom(1); /* The Glasshouse — different theme from the cover */
+      S.opened = [true, true, false];
+      ['lock0', 'lock1', 'lock2', 'item', 'lore'].forEach(function (id) { S.found[id] = true; });
+      giveItem(room().items[2]); /* the combined tool, highlighted in inventory */
+      S.seconds = 278; S.score = 2680; S.paused = true;
       render();
-      openPuzzle(0);
-    } else if (n === 4) { /* another themed room — submarine */
-      stageMidProgress(2, 312, 2180, ['lock0', 'lock1', 'item', 'lore']);
+      toast('✦ Combined! You made the ' + room().items[2] + ' (+50). Lock III can now be attempted.', 60000);
+    } else if (n === 3) { /* lock puzzle closeup — keypad, journal clue readable inside */
+      loadRoom(0);
+      S.found.lock0 = true; S.found.item = true; S.found.lore = true;
+      giveItem(room().items[0]);
+      S.seconds = 96; S.score = 425; S.paused = true;
+      render();
+      openPuzzle(0); /* clueText is passed because lock0 clue is found */
+    } else if (n === 4) { /* escape payoff — win overlay over the final room, all locks open */
+      save.completed = { 0: 3, 1: 3, 2: 3, 3: 2, 4: 3, 5: 2 };
+      save.stats.locks = 24; save.stats.clues = 41;
+      loadRoom(23); /* The Gilded Suite */
+      S.opened = [true, true, true];
+      S.gen.clues.forEach(function (c) { S.found[c.id] = true; });
+      giveItem(room().items[2]);
+      S.seconds = 167; S.score = 4850; S.paused = true;
+      render();
+      finishRoom(); /* deterministic: 3 stars, no hints, speed + no-hint medals */
     }
   }
 
